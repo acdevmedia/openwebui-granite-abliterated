@@ -1,0 +1,4 @@
+BASE_IMAGE=ghcr.io/acdevmedia/openwebui-base
+BASE_DIGEST=sha256:4691639d5716e681b02a9824e13d31b973786564fb6f579ca5081aae4dd8907d
+BASE_REPO=acdevmedia/openwebui-base
+BASE_COMMIT=7cf9b8b313e6e3d3f61a67bf59bd47e5f2324c5e
