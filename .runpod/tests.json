@@ -12,7 +12,10 @@
     "gpuTypeId": "NVIDIA RTX A6000",
     "gpuCount": 1,
     "allowedCudaVersions": [
-      "13.0"
+      "13.0",
+      "13.1",
+      "13.2",
+      "13.3"
     ],
     "env": [
       {

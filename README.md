@@ -2,13 +2,14 @@
 
 ![Granite 4.1 8B Abliterated](docs/banner.png)
 
-New to Runpod? Start with the [short guide](docs/runpod-readme.md).
+**[Deploy on Runpod](https://console.runpod.io/deploy?template=itctcgv9d4)** · New to Runpod? Start with the [short guide](docs/runpod-readme.md).
 
 Open WebUI, vLLM, PostgreSQL + pgvector, Apache Tika, SearXNG and BGE-M3 document search, serving [ai-anytime/granite-4.1-8b-abliterated](https://huggingface.co/ai-anytime/granite-4.1-8b-abliterated) at a pinned revision.
 
 - **Image:** `ghcr.io/acdevmedia/openwebui-granite-abliterated:4.1`; `sha-<commit>` pins one build.
 - **Status:** The shared services pass automated CPU tests. **This model has not yet been run on a GPU.**
 - **Warning:** the model's refusal behaviour is deliberately weakened. Do not offer it to the public without your own safety layer.
+
 
 ## Quick start
 

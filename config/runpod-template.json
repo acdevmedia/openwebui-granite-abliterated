@@ -20,5 +20,6 @@
     "PG_ALLOWED_CIDRS": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10",
     "PG_PUBLIC_ACCESS": "false"
   },
-  "category": "NVIDIA"
+  "category": "NVIDIA",
+  "templateId": "itctcgv9d4"
 }
