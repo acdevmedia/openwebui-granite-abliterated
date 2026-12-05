@@ -6,7 +6,7 @@ Open WebUI, vLLM, PostgreSQL + pgvector, Apache Tika, SearXNG and BGE-M3 RAG, se
 - **Status:** the shared services are CPU-tested in the base repository's CI. **Granite has not run on a GPU and the template has not been created or deployed.**
 - **Warning:** the model's refusal behaviour is deliberately weakened. Its authors released it for research and advise against user-facing use without your own safety layer.
 
-This repo holds only [model.yaml](model.yaml), a pinned base reference ([base.lock](base.lock)) and template metadata. All services and settings are documented in [openwebui-base](https://github.com/acdevmedia/openwebui-base).
+This repo holds only [model.yaml](model.yaml), a [Dockerfile](Dockerfile) naming the base tag and template metadata. All services and settings are documented in [openwebui-base](https://github.com/acdevmedia/openwebui-base).
 
 ## Profile
 
@@ -29,4 +29,6 @@ python3 scripts/create-runpod-template.py --dry-run
 
 ## Updating the base
 
-Set `BASE_COMMIT` and `BASE_DIGEST` in `base.lock`, update the `FROM` line to match, copy `scripts/create-runpod-template.py` from that commit, and push. Roll back by reverting that commit or deploying the previous `sha-` tag; restore the database backup if Open WebUI migrated it.
+The image is built `FROM ghcr.io/acdevmedia/openwebui-base:vllm-0.34.0-owui-0.13.5`. After a base fix, rerun this repo's build workflow; no file changes are needed. Only a new runtime version changes the tag. Each build records the base digest it used (image label and build summary).
+
+Roll back by deploying the previous `sha-<commit>` image tag, and restore the database backup if Open WebUI migrated it.

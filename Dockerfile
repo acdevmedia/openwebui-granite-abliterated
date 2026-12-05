@@ -1,5 +1,5 @@
-# Base: openwebui-base commit and digest are recorded in base.lock.
-FROM ghcr.io/acdevmedia/openwebui-base@sha256:4691639d5716e681b02a9824e13d31b973786564fb6f579ca5081aae4dd8907d
+# The base tag names the runtime versions and moves with base fixes: rebuild to pick them up.
+FROM ghcr.io/acdevmedia/openwebui-base:vllm-0.34.0-owui-0.13.5
 LABEL org.opencontainers.image.source="https://github.com/acdevmedia/openwebui-granite-abliterated"
 COPY model.yaml /opt/owui/model.yaml
 RUN /opt/owui/bin/owui-manifest validate /opt/owui/model.yaml && \
