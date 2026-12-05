@@ -1,5 +1,5 @@
 {
-  "name": "Open WebUI · Granite 4.1 8B Abliterated",
+  "name": "Granite 4.1 8B Abliterated Open WebUI One Click",
   "imageName": "ghcr.io/acdevmedia/openwebui-granite-abliterated:4.1",
   "containerDiskInGb": 30,
   "volumeInGb": 60,
