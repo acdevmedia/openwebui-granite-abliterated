@@ -1,0 +1,60 @@
+{
+  "tests": [
+    {
+      "name": "inference_readiness",
+      "input": {
+        "healthcheck": true
+      },
+      "timeout": 1800000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA RTX A6000",
+    "gpuCount": 1,
+    "allowedCudaVersions": [
+      "13.0"
+    ],
+    "env": [
+      {
+        "key": "WEBUI_ADMIN_EMAIL",
+        "value": "{{ RUNPOD_SECRET_WEBUI_ADMIN_EMAIL }}"
+      },
+      {
+        "key": "WEBUI_ADMIN_PASSWORD",
+        "value": "{{ RUNPOD_SECRET_OPENWEBUI_ADMIN_PASSWORD }}"
+      },
+      {
+        "key": "OWUI_DB_APP_PASSWORD",
+        "value": "{{ RUNPOD_SECRET_OPENWEBUI_DB_APP_PASSWORD }}"
+      },
+      {
+        "key": "OWUI_DB_VECTOR_PASSWORD",
+        "value": "{{ RUNPOD_SECRET_OPENWEBUI_DB_VECTOR_PASSWORD }}"
+      },
+      {
+        "key": "HF_TOKEN",
+        "value": "{{ RUNPOD_SECRET_HUGGINGFACE_TOKEN }}"
+      },
+      {
+        "key": "PG_ALLOWED_CIDRS",
+        "value": "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10"
+      },
+      {
+        "key": "PG_PUBLIC_ACCESS",
+        "value": "false"
+      },
+      {
+        "key": "PORT",
+        "value": "8081"
+      },
+      {
+        "key": "PORT_HEALTH",
+        "value": "8082"
+      },
+      {
+        "key": "OWUI_ALLOW_EPHEMERAL",
+        "value": "true"
+      }
+    ]
+  }
+}
