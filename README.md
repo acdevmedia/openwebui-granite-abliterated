@@ -7,7 +7,7 @@
 Open WebUI, vLLM, PostgreSQL + pgvector, Apache Tika, SearXNG and BGE-M3 document search, serving [ai-anytime/granite-4.1-8b-abliterated](https://huggingface.co/ai-anytime/granite-4.1-8b-abliterated) at a pinned revision.
 
 - **Image:** `ghcr.io/acdevmedia/openwebui-granite-abliterated:4.1`; `sha-<commit>` pins one build.
-- **Status:** Tested on a Runpod RTX PRO 4500 (32 GB): chat, tool calling, document answers, web search and restart. See [validation](docs/VALIDATION.md).
+- **Status:** Tested on a Runpod GPU: chat, tool calling, document answers and web search. See [validation](docs/VALIDATION.md).
 - **Warning:** the model's refusal behaviour is deliberately weakened. Do not offer it to the public without your own safety layer.
 
 
