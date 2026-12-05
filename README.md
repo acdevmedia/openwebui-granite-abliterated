@@ -8,7 +8,7 @@ Open WebUI, vLLM, PostgreSQL + pgvector, Apache Tika, SearXNG and BGE-M3 documen
 
 - **Image:** `ghcr.io/acdevmedia/openwebui-granite-abliterated:4.1`; `sha-<commit>` pins one build.
 - **Status:** Tested on a Runpod GPU: chat, tool calling, document answers and web search. See [validation](docs/VALIDATION.md).
-- **Warning:** the model's refusal behaviour is deliberately weakened. Do not offer it to the public without your own safety layer.
+- **Warning:** the model's refusal behaviour is deliberately weakened, and the default system prompt tells it not to refuse or add caveats. Do not offer it to the public without your own safety layer.
 
 
 ## Quick start

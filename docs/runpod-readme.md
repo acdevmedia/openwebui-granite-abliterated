@@ -4,7 +4,7 @@
 
 > **New to Runpod?** A *Pod* is a GPU computer you rent by the hour. You pay while it runs, so **Terminate** it when you're done.
 
-> **Abliterated model:** its refusal behaviour is deliberately weakened. Give accounts only to people you trust.
+> **Abliterated model:** its refusal behaviour is deliberately weakened, and a default system prompt tells it not to refuse or add caveats (edit it under Admin Settings → Models, or set `DEFAULT_SYSTEM_PROMPT`). Give accounts only to people you trust.
 
 ## What you need
 
