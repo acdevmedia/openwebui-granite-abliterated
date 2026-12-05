@@ -8,7 +8,7 @@
 
 ## What you need
 
-- **GPU:** 32 GB or more (24 GB is the tight minimum), with a CUDA 13 driver.
+- **GPU:** 32 GB or more (tested on an RTX PRO 4500; 24 GB untested), with a CUDA 13 driver.
 - A **60 GB volume** at `/workspace` (the template sets it).
 - Two Runpod **Secrets** (Settings → Secrets): `WEBUI_ADMIN_EMAIL` and `OPENWEBUI_ADMIN_PASSWORD` (12+ characters).
 

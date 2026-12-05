@@ -7,14 +7,14 @@
 Open WebUI, vLLM, PostgreSQL + pgvector, Apache Tika, SearXNG and BGE-M3 document search, serving [ai-anytime/granite-4.1-8b-abliterated](https://huggingface.co/ai-anytime/granite-4.1-8b-abliterated) at a pinned revision.
 
 - **Image:** `ghcr.io/acdevmedia/openwebui-granite-abliterated:4.1`; `sha-<commit>` pins one build.
-- **Status:** The shared services pass automated CPU tests. **This model has not yet been run on a GPU.**
+- **Status:** Tested on a Runpod RTX PRO 4500 (32 GB): chat, tool calling, document answers, web search and restart. See [validation](docs/VALIDATION.md).
 - **Warning:** the model's refusal behaviour is deliberately weakened. Do not offer it to the public without your own safety layer.
 
 
 ## Quick start
 
 1. In Runpod, add the secrets `WEBUI_ADMIN_EMAIL` and `OPENWEBUI_ADMIN_PASSWORD` (12+ characters).
-2. Deploy on **32 GB or more (24 GB is the tight minimum)**, with a CUDA 13 driver.
+2. Deploy on **32 GB or more (tested on an RTX PRO 4500; 24 GB untested)**, with a CUDA 13 driver.
 3. Watch the logs. The first start downloads about 22 GB, then prints `READY`.
 4. Open **Connect → HTTP 8080** and sign in.
 
@@ -45,7 +45,7 @@ flowchart LR
 
 | Setting | Value |
 |---|---|
-| GPU | 32 GB or more (24 GB is the tight minimum); CUDA 13 driver |
+| GPU | 32 GB or more (tested on an RTX PRO 4500; 24 GB untested); CUDA 13 driver |
 | Container disk / volume | 30 GB / 60 GB at `/workspace` |
 | Ports | 8080/http, 5432/tcp, 22/tcp |
 | Secrets | `WEBUI_ADMIN_EMAIL`, `OPENWEBUI_ADMIN_PASSWORD`, optional `OPENWEBUI_DB_APP_PASSWORD`, `OPENWEBUI_DB_VECTOR_PASSWORD`, `HUGGINGFACE_TOKEN` |
