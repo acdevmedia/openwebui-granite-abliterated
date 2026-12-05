@@ -10,7 +10,35 @@ Open WebUI, vLLM, PostgreSQL + pgvector, Apache Tika, SearXNG and BGE-M3 documen
 - **Status:** The shared services pass automated CPU tests. **This model has not yet been run on a GPU.**
 - **Warning:** the model's refusal behaviour is deliberately weakened. Do not offer it to the public without your own safety layer.
 
-This repo holds only [model.yaml](model.yaml), a [Dockerfile](Dockerfile) naming the base tag, and Runpod metadata. Services, settings, database access and backups are documented in [openwebui-base](https://github.com/acdevmedia/openwebui-base).
+## Quick start
+
+1. In Runpod, add the secrets `WEBUI_ADMIN_EMAIL` and `OPENWEBUI_ADMIN_PASSWORD` (12+ characters).
+2. Deploy on **32 GB or more (24 GB is the tight minimum)**, with a CUDA 13 driver.
+3. Watch the logs. The first start downloads about 22 GB, then prints `READY`.
+4. Open **Connect → HTTP 8080** and sign in.
+
+## What's inside
+
+| | Feature | Powered by |
+|---|---|---|
+| 💬 | Streaming chat with accounts and history | Open WebUI 0.13.5 |
+| ⚡ | OpenAI-compatible model server | vLLM 0.34.0, prefix caching and chunked prefill |
+| 📄 | Ask questions about PDF, DOCX and scans | Apache Tika 3.4.0 + OCR |
+| 🔎 | Hybrid retrieval with reranking | BGE-M3 and BGE reranker v2-m3, on CPU |
+| 🌐 | Web search without paid keys | SearXNG |
+| 🗄️ | App and vector databases you can reach remotely | PostgreSQL 18 + pgvector, TLS only |
+| 🔐 | Closed sign-up, generated secrets, backups | `backup.sh` / `restore.sh` |
+| 🖥️ | Code execution | Off by default; connect a separate Open Terminal |
+
+```mermaid
+flowchart LR
+  You -->|HTTPS 8080| UI[Open WebUI]
+  UI --> LLM[vLLM: Granite 4.1]
+  UI --> Tika
+  UI --> Search[SearXNG]
+  UI --> DB[(PostgreSQL + pgvector)]
+  You -->|TLS 5432| DB
+```
 
 ## Runpod settings
 
@@ -20,6 +48,10 @@ This repo holds only [model.yaml](model.yaml), a [Dockerfile](Dockerfile) naming
 | Container disk / volume | 30 GB / 60 GB at `/workspace` |
 | Ports | 8080/http, 5432/tcp, 22/tcp |
 | Secrets | `WEBUI_ADMIN_EMAIL`, `OPENWEBUI_ADMIN_PASSWORD`, optional `OPENWEBUI_DB_APP_PASSWORD`, `OPENWEBUI_DB_VECTOR_PASSWORD`, `HUGGINGFACE_TOKEN` |
+
+## Repository
+
+Only [model.yaml](model.yaml) (pinned revision and tuning), a [Dockerfile](Dockerfile) naming the base tag, and Runpod metadata. Services, settings, database access and backups are documented in [openwebui-base](https://github.com/acdevmedia/openwebui-base).
 
 ## Updating the base
 
